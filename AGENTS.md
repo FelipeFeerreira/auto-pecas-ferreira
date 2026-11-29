@@ -27,22 +27,21 @@ Medido em 23/11/2026 (navegador a 390 e 1280 px):
 
 **Não copiar:** caixa alta com tracking largo, hero de tela cheia sem imagem, header que não fixa, código/CSS/imagem/texto/marca deles.
 
-## Paleta e fontes reais
+## Paleta e fontes reais (redesenho de 29/11, substitui as medidas de 23/11 acima)
 
-Tudo em variável CSS no topo de `assets/style.css` (`:root`). Nunca hex solto no HTML.
+Tema claro, cabeçalho e rodapé grafite, vermelho nos botões de ação e nos filetes da marca. Tudo em variável no `:root` de `assets/style.css`.
 
 | Variável | Valor | Uso |
 |---|---|---|
-| `--bg` | `#0b0d10` | fundo |
-| `--panel` / `--panel2` | `#14181e` / `#1a1f27` | cartões |
-| `--line` | `#262c36` | bordas |
-| `--txt` / `--muted` | `#e9edf3` / `#94a0b1` | texto / secundário |
-| `--red` / `--red-btn` / `--red-dark` | `#e03a2c` / `#d5362a` / `#b32a1f` | **única cor de ação** (só botão) |
-| `--green` | `#25d366` | canal WhatsApp (barra fixa no celular) |
-| `--amber`, `--blue` | `#f5a623`, `#2a6ad4` | detalhe e foco de teclado |
+| `--bg` / `--panel` | `#f4f2ee` / `#fff` | fundo / cartões |
+| `--txt` / `--muted` | `#15181d` / `#4c5463` | texto / secundário |
+| `--ink` | `#14171c` | cabeçalho, topo, rodapé |
+| `--red-btn` / `--red-dark` | `#c22a1e` / `#9c1f16` | ação |
+| `--green` | `#25d366` | WhatsApp |
 
-Fonte: pilha do sistema (`system-ui, -apple-system, "Segoe UI", Roboto, Arial`), sem webfont — não trocar sem medir LCP.
-Ícones: SVG inline por categoria em `assets/app.js` (`CAT_ARTE`), um por categoria.
+Títulos e preços: "APF Titulo" (`assets/fonts/`, 700 e 800, os mesmos arquivos de `oficina/fonts/`). Corpo: fonte do sistema.
+Cards: até 600 px em lista (miniatura 88 px, nome inteiro); acima disso em grade, imagem 16:10 (4:3 quando houver foto).
+Topo da home sem altura mínima; no celular a ilustração não aparece. Nenhum texto abaixo de 13 px; alvos de toque de 44 px.
 
 ## Build e conferência
 

@@ -7,7 +7,7 @@
 <meta name="description" content="Ficha técnica, aplicação por veículo, garantia e preço da peça. Entrega no mesmo dia em Salto, Itu e Pardinho.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="pg-pdp">
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -18,7 +18,7 @@
       <span>Auto Peças Ferreira<small>Salto · Itu · Pardinho</small></span>
     </a>
     <label class="searchbox">
-      <span>🔍</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       <input id="q" type="search" aria-label="Buscar peças no catálogo" placeholder="Busque por peça, marca ou código">
     </label>
     <nav class="links">
@@ -26,7 +26,7 @@
       <a href="index.html#como">Como funciona</a>
       <a href="index.html#contato">Contato</a>
     </nav>
-    <button type="button" class="cartbtn" onclick="openCart()">🛒 Orçamento <span class="badge" id="badge">0</span></button>
+    <button type="button" class="cartbtn" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg> Orçamento <span class="badge" id="badge">0</span></button>
   </div>
 </header>
 
@@ -35,9 +35,9 @@
 <div class="wrap">
   <div class="crumb"><a href="index.html">Início</a> › <a href="produtos.html">Catálogo</a> › <span id="crumbcat"></span></div>
   <div class="pdp" id="pdp"></div>
-  <section class="blk" style="padding-top:0">
+  <section class="blk">
     <div class="head"><h2>Quem viu esta peça também levou</h2></div>
-    <div class="grid" id="relacionados" style="padding-bottom:20px"></div>
+    <div class="grid" id="relacionados"></div>
   </section>
 </div>
 

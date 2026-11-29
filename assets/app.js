@@ -83,9 +83,9 @@ function drawerHTML(){
     <div class="dh"><h2 id="drawer-title">Seu orçamento</h2><button type="button" class="x" onclick="closeCart()" aria-label="Fechar orçamento">×</button></div>
     <div class="dbody" id="dbody"></div>
     <div class="dfoot">
-      <div class="row tot" style="border:0;margin:0 0 12px;padding:0"><span>Total</span><span id="dtotal">R$ 0,00</span></div>
+      <div class="row tot"><span>Total</span><span id="dtotal">R$ 0,00</span></div>
       <a class="btn wpp block" id="dlink" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
-      <a class="btn ghost block" href="carrinho.html" style="margin-top:8px">Revisar pedido</a>
+      <a class="btn ghost block" href="${location.pathname.indexOf("/p/") >= 0 ? "../" : ""}carrinho.html">Revisar pedido</a>
     </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
@@ -232,18 +232,17 @@ function paintCart(){
     body.innerHTML = cart.length ? cart.map(c => {
       const p = byId(c.id); if(!p) return "";
       return `<div class="line">
-        <div style="width:56px;height:56px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;flex:none">
-          <span style="transform:scale(.55);display:block">${ICONE}</span></div>
-        <div style="flex:1;min-width:0">
+        <div class="li-art" style="--t:${arteDe(p.cat).t}" aria-hidden="true">${iconeCat(p.cat)}</div>
+        <div class="li-info">
           <div class="nm">${p.nome}</div>
           <div class="rf">${p.marca} · ${p.ref}</div>
-          <div class="qty" style="margin-top:7px">
+          <div class="qty">
             <button type="button" onclick="changeQty('${p.id}',-1)" aria-label="Diminuir quantidade de ${p.nome}">−</button><span aria-live="polite">${c.q}</span><button type="button" onclick="changeQty('${p.id}',1)" aria-label="Aumentar quantidade de ${p.nome}">+</button>
           </div>
         </div>
-        <div style="font-weight:700;font-size:13.5px">${fmt(p.preco * c.q)}</div>
+        <div class="li-price">${fmt(p.preco * c.q)}</div>
       </div>`;
-    }).join("") : `<p style="color:var(--muted);font-size:13.5px;padding:18px 0">Seu orçamento está vazio. Escolha as peças no catálogo.</p>`;
+    }).join("") : `<p>Seu orçamento está vazio. Escolha as peças no catálogo.</p>`;
   }
   const dt = document.getElementById("dtotal");
   if (dt) dt.textContent = fmt(cartTotal());

@@ -59,7 +59,8 @@ const CSS_SITE = fs.readFileSync(path.join(root, "assets/style.css"), "utf8").tr
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function inlineCSS(html, href){
   const link = `<link rel="stylesheet" href="${href}">`;
-  const css = `<style data-inline="${href}">${CSS_SITE}</style>`;
+  /* url(fonts/…) é relativo ao style.css; inline, precisa ser relativo à página */
+  const css = `<style data-inline="${href}">${CSS_SITE.split("url(fonts/").join(`url(${path.posix.dirname(href)}/fonts/`)}</style>`;
   const antigo = new RegExp(`<style data-inline="${reEsc(href)}">[\\s\\S]*?<\\/style>`);
   return html.replace(antigo, link).split(link).join(css);
 }
@@ -137,8 +138,8 @@ for (const p of PRODUTOS) {
   const outras = PRODUTOS.filter(x => x.id !== p.id && x.cat !== p.cat);
   const relLista = mesmaCat.concat(outras).slice(0, 4);
   html = html.replace(
-    '<div class="grid" id="relacionados" style="padding-bottom:20px"></div>',
-    `<div class="grid" id="relacionados" style="padding-bottom:20px">${relLista.map(CARD_PDP.cardHTML).join("")}</div>`);
+    '<div class="grid" id="relacionados"></div>',
+    `<div class="grid" id="relacionados">${relLista.map(CARD_PDP.cardHTML).join("")}</div>`);
   html = html.replace('<span id="crumbcat"></span>', `<span id="crumbcat">${p.cat}</span>`);
   html = html.replace('<script src="../assets/pdp.js"></script>',
     '<script src="../assets/pdp.js"></script>');
@@ -233,11 +234,14 @@ injeta("index.html", [
   bloco("cats", '<div class="cats" id="cats"></div>', '<div class="cats" id="cats">', catsHTML),
   bloco("destaques", '<div class="grid" id="destaques"></div>', '<div class="grid" id="destaques">', destaquesHTML)
 ]);
+injeta("404.html", [
+  bloco("cats404", '<div class="cats"></div>', '<div class="cats">', catsHTML.split('href="produtos.html').join('href="/auto-pecas-ferreira/produtos.html'))
+]);
 injeta("produtos.html", [
-  bloco("resumo", '<p style="margin:0;color:var(--muted);font-size:13.5px" id="resumo"></p>',
-    '<p style="margin:0;color:var(--muted);font-size:13.5px" id="resumo">', resumoHTML),
-  bloco("lista", '<div class="grid" id="lista" style="padding-bottom:46px"></div>',
-    '<div class="grid" id="lista" style="padding-bottom:46px">', listaHTML)
+  bloco("resumo", '<p class="page-sub" id="resumo"></p>',
+    '<p class="page-sub" id="resumo">', resumoHTML),
+  bloco("lista", '<div class="grid" id="lista"></div>',
+    '<div class="grid" id="lista">', listaHTML)
 ]);
 
 /* ---------- JSON-LD do catálogo (produtos.html) ----------

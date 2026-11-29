@@ -12,18 +12,18 @@ window.pdpHTML = function (p, u) {
     <div>
       <div class="brandline">${p.marca}</div>
       <h1>${p.nome}</h1>
-      <div class="ref" style="font-size:12.5px">Código: <b>${p.ref}</b> · Categoria: ${p.cat}</div>
+      <div class="pdp-ref">Código: <b>${p.ref}</b> · Categoria: ${p.cat}</div>
 
       <div class="pricebox">
         <div class="big">${fmt(p.preco)}</div>
         <div class="inst">ou 3x de ${parcelas(p.preco)} sem juros no cartão · Pix com ${fmt(p.preco)} na entrega</div>
-        <div class="price-note" style="font-size:11.5px;color:var(--muted);margin-top:6px">Preços sujeitos a alteração sem aviso. Confirme o valor pelo WhatsApp antes de fechar.</div>
+        <div class="price-note">Preços sujeitos a alteração sem aviso. Confirme o valor pelo WhatsApp antes de fechar.</div>
         <div class="stock"><span class="dot"></span>${esgotado ? "Sob encomenda — consulte prazo" : `${p.estoque} em estoque · entrega hoje se confirmar até 15h`}</div>
       </div>
 
       <div class="buyrow">
         <div class="qty"><button type="button" onclick="menos()" aria-label="Diminuir quantidade">−</button><span id="qtd" aria-live="polite">1</span><button type="button" onclick="mais()" aria-label="Aumentar quantidade">+</button></div>
-        <button class="btn primary" style="flex:1;min-width:200px" onclick="comprar()">Adicionar ao orçamento</button>
+        <button class="btn primary buy-main" onclick="comprar()">Adicionar ao orçamento</button>
       </div>
       <div class="buyrow">
         <a class="btn wpp block" href="https://wa.me/5514981473778?text=${encodeURIComponent("Olá! Quero a peça " + p.nome + " (" + p.marca + " " + p.ref + ")")}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
