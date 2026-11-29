@@ -221,7 +221,7 @@ const bloco = (key, needle, abertura, conteudo) => html =>
   html.includes(`<!--b:${key}-->`)
     ? html.replace(new RegExp(`<!--b:${key}-->[\\s\\S]*?<!--/b:${key}-->`),
         `<!--b:${key}-->${conteudo}<!--/b:${key}-->`)
-    : html.replace(needle, `${abertura}<!--b:${key}-->${conteudo}<!--/b:${key}-->`);
+    : html.replace(needle, `${abertura}<!--b:${key}-->${conteudo}<!--/b:${key}-->${needle.match(/<\/\w+>$/)[0]}`);
 
 function injeta(arquivo, passos){
   const p = path.join(root, arquivo);

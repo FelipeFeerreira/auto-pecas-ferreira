@@ -1,47 +1,73 @@
 # AGENTS.md — vitrine de peças (auto-pecas-ferreira)
 
 Site estático da **Auto Peças Ferreira** (Salto · Itu · Pardinho), publicado em
-https://felipefeerreira.github.io/auto-pecas-ferreira/ pelo GitHub Pages.
+https://felipefeerreira.github.io/auto-pecas-ferreira/ pelo GitHub Pages (branch `main`, raiz).
 Repositório local: `Documents/sitepecas`. Sem framework, sem dependência: HTML gerado por um único `build.js`.
 
 > **Leia antes de mexer em qualquer tela:** `Documents/FelipeBrain/30-Projetos/portfolio/padrao-de-vitrine.md`
-> (padrão obrigatório: referência em números, escala mínima, critério de aceite com print a 390 e 1280 px).
+> (padrão obrigatório) e a nota do projeto `Documents/FelipeBrain/30-Projetos/auto-pecas-ferreira/_projeto-auto-pecas-ferreira.md`.
 
-## Referência visual deste site
+## Referência visual (pedido do Felipe, 29/11/2026)
 
-**https://www.mayhemwheels.com/** — loja de rodas nos EUA, Shopify. O que copiar dela é **escala e proporção**, não o código.
+**Principal:** [FelipeFeerreira/ember-oak-coffee](https://github.com/FelipeFeerreira/ember-oak-coffee) (commit `b5b8ab5`), no ar em https://ember-oak-coffee-one.vercel.app.
+**Complementar, para uma única peça:** [FelipeFeerreira/vertice-realty](https://github.com/FelipeFeerreira/vertice-realty) (commit `d10f33c`): busca em cartão apoiado no topo (`src/components/home/hero-search.tsx`).
+Copiar estrutura (hierarquia, espaçamento, cores, tipografia). Nunca copiar texto, foto ou marca.
 
-Medido em 23/11/2026 (navegador a 390 e 1280 px):
+| Escolha | Veio de |
+|---|---|
+| Paleta creme, latte, marrom e laranja queimado | ember `src/app/globals.css` |
+| Fraunces nos títulos, DM Sans no corpo, tracking −0,025em | ember `src/app/layout.tsx`, `globals.css` |
+| Cabeçalho claro, marca em círculo escuro + nome com serifa | ember `layout/site-header.tsx`, `brand/logo.tsx` |
+| Topo escuro com imagem e degradê, linha pequena em maiúsculas, palavra em itálico, 2 botões, dados na base | ember `src/app/page.tsx` (hero) |
+| Ordem da home: topo → produtos → passos → categorias → faixa escura → rodapé | ember `page.tsx` |
+| Card: imagem, marca em maiúsculas, nome com serifa, preço, botão escuro com sacola | ember `product/product-card.tsx` |
+| Passos em faixa latte, título centralizado, ícone em círculo | ember `page.tsx` ("How we roast") |
+| Categorias em blocos com borda que acende no hover | ember `page.tsx` ("Shop by brew method") |
+| Catálogo: filtros na lateral de 240 px, contagem e ordem acima da grade | ember `src/app/shop/page.tsx` |
+| Peça: 2 colunas, foto fixa, preço solto, caixa de compra, ficha em 2 colunas | ember `shop/[slug]/page.tsx` |
+| Orçamento: lista + resumo de 360 px, vazio com borda tracejada | ember `cart/cart-view.tsx` |
+| 404 centralizado | ember `app/not-found.tsx` |
+| Rodapé escuro 1,4/1/1 com títulos pequenos em maiúsculas | ember `layout/site-footer.tsx` |
+| Busca em cartão sobre a borda do topo | vertice `home/hero-search.tsx` |
 
-| Item | Mayhem | Adotado aqui |
+**Recusado:** depoimentos (seriam inventados), fotos do café, faixa de aviso de loja demo, menu hambúrguer e chat flutuante (funções novas).
+`northline-studio`, `bloom-wellness` e `aureo-fashion` não foram usados.
+
+### Números: referência × este site (29/11, Chrome headless; referência no ar, este site em build local)
+
+| Item (1280 / 390) | ember-oak-coffee | Aqui |
 |---|---|---|
-| Container | 1260 de 1280 px (98%) | 1180 px de conteúdo (grade de 4 cards pede respiro) |
-| Hero | 900 px = 100% da tela; 784 px = 93% no celular | 760 px = 86% no desktop; 520 px com arte de fundo no celular |
-| h1 | 85 px contra corpo de 14 px (6,1×) | 56 px no desktop (3,5× o corpo de 16 px) e 34 px no celular |
-| Área de imagem do card | imagem domina o card | 4:3, 275×206 px no desktop (**48% do card**), 163×200 px no celular (**39%**) |
-| Nome do produto | 31 px caixa alta | 16 px, no máximo **2 linhas** (`-webkit-line-clamp:2`) |
-| Categorias | cards quadrados em 1 linha | 155×155 px, 7 em linha; no celular faixa com `scroll-snap` |
-| Busca | faixa de 120 px logo abaixo do hero | faixa de 56 px de altura do campo, largura cheia, abaixo do hero |
-| Confiança | faixa de 4 colunas | 4 colunas de 279 px depois do hero |
-| Header | 108/60 px, **não** fixa | fixa (o carrinho precisa estar à mão) |
+| Largura do conteúdo | 1104 px | 1104 px |
+| h1 | 60 / 36 px | 60 / 40 px |
+| h2 de seção | 36 / 30 px | 36 / 30 px |
+| Altura do topo | 807 / 775 px | 664 / 603 px |
+| Botão do topo | 48 px, raio 12 | 48 px, raio 12 |
+| Raio do card | 21,6 px | 22 px (18 no celular) |
+| Imagem do card | quadrada, ~52% (foto) | catálogo 43%, destaques 35%, celular em miniatura (sem foto) |
+| Filtros na lateral | 240 px | 240 px |
 
-**Não copiar:** caixa alta com tracking largo, hero de tela cheia sem imagem, header que não fixa, código/CSS/imagem/texto/marca deles.
+## Paleta e fontes reais
 
-## Paleta e fontes reais (redesenho de 29/11, substitui as medidas de 23/11 acima)
-
-Tema claro, cabeçalho e rodapé grafite, vermelho nos botões de ação e nos filetes da marca. Tudo em variável no `:root` de `assets/style.css`.
+Cores em variável no `:root` de `assets/style.css`. Nunca hex solto no HTML nem no JS que gera HTML (ícones usam `currentColor`; o tom de cada categoria é `--tom-*`).
 
 | Variável | Valor | Uso |
 |---|---|---|
-| `--bg` / `--panel` | `#f4f2ee` / `#fff` | fundo / cartões |
-| `--txt` / `--muted` | `#15181d` / `#4c5463` | texto / secundário |
-| `--ink` | `#14171c` | cabeçalho, topo, rodapé |
-| `--red-btn` / `--red-dark` | `#c22a1e` / `#9c1f16` | ação |
-| `--green` | `#25d366` | WhatsApp |
+| `--creme` / `--latte` / `--card` | `#faf6f0` / `#f1e8db` / `#fffcf8` | fundo / faixa / cartão |
+| `--espresso` / `--primary` | `#2a1b12` / `#3b2418` | texto, topo, rodapé / botão do card, faixa escura |
+| `--muted` / `--borda` | `#6a5444` / `#e3d6c4` | texto secundário / bordas |
+| `--ember` / `--ember-claro` | `#b14a22` / `#f0a57a` | ação / destaque sobre fundo escuro |
+| `--green` | `#25d366` | só WhatsApp |
 
-Títulos e preços: "APF Titulo" (`assets/fonts/`, 700 e 800, os mesmos arquivos de `oficina/fonts/`). Corpo: fonte do sistema.
-Cards: até 600 px em lista (miniatura 88 px, nome inteiro); acima disso em grade, imagem 16:10 (4:3 quando houver foto).
-Topo da home sem altura mínima; no celular a ilustração não aparece. Nenhum texto abaixo de 13 px; alvos de toque de 44 px.
+Fontes em `assets/fonts/` (Fraunces e DM Sans, licença SIL OFL junto). Sem pré-carregamento: medido em 29/11, ele atrasava o catálogo e a peça.
+
+## Exceções ao padrão de vitrine (declaradas)
+
+| Regra do padrão | Aqui | Motivo |
+|---|---|---|
+| Não usar caixa alta com tracking largo | só em rótulo pequeno (linha do topo, marca, títulos do rodapé) | é parte da referência pedida |
+| Vermelho/âmbar só em botão | cor de ação também no destaque do h1 e em rótulos | idem |
+| h1 desktop ≥ 48 px | página da peça com 44 px | nomes longos |
+| Imagem em 45–50% do card | ver tabela acima | não há foto de peça; ícone grande repetido piora |
 
 ## Build e conferência
 
@@ -49,29 +75,19 @@ Topo da home sem altura mínima; no celular a ilustração não aparece. Nenhum 
 node build.js          # regenera p/, sitemap.xml, robots.txt, catálogo estático e o CSS inline das páginas fixas
 ```
 
-O `style.css` **não** é servido como arquivo: o build o embute em `<style data-inline>` de cada página. Alterar só o HTML publicado não sobrevive ao próximo build.
+O `style.css` **não** é servido como arquivo: o build o embute em `<style data-inline>` de cada página e ajusta o caminho das fontes. Alterar só o HTML publicado não sobrevive ao próximo build.
 
-Para medir e tirar print (servidor local, depois navegador em 390 e 1280 px):
-
-```bash
-python3 -m http.server 8099 --bind 127.0.0.1     # abrir http://127.0.0.1:8099/
-```
-
-```js
-// no console da página, com o build servido
-({ corpo: getComputedStyle(document.body).fontSize,
-   h1: getComputedStyle(document.querySelector("h1")).fontSize,
-   hero: Math.round(document.querySelector(".hero").getBoundingClientRect().height),
-   thumbPct: Math.round(document.querySelector(".pcard .thumb").getBoundingClientRect().height
-             / document.querySelector(".pcard").getBoundingClientRect().height * 100),
-   overflow: document.documentElement.scrollWidth > innerWidth })
-```
-
-Alternativa sem interface: `chrome --headless --window-size=390,844 --screenshot=antes-390.png http://127.0.0.1:8099/`.
+Para medir e tirar print: sirva a pasta pai de um link chamado `auto-pecas-ferreira` (o 404 usa caminho absoluto) com `python3 -m http.server` e confira a 390 e 1280 px: corpo ≥ 16 px, nenhum texto < 13 px, alvos ≥ 44 px, contraste ≥ 4,5:1 (inclusive sobre a ilustração do topo), zero rolagem lateral de 320 a 1440 px, carregamento (LCP) em rede lenta.
 
 ## Regras do projeto
 
-- Não mexer em preço, SKU ou texto de peça sem o Felipe.
+- Não mexer em preço, SKU, texto de peça, promessa ou dado sem o Felipe.
 - Foto de peça: campo `foto` em `assets/produtos.js` — JPG/WebP, fundo branco, 4:3 deitada (1600×1200), até 150 KB, arquivo com a referência (`F000TE159A.jpg`) em `assets/pecas/`.
-- Foto da loja (hero): trocar o `src` de `<img class="hero-img">` em `index.html` — 1920×1200 horizontal, até 300 KB. Hoje o slot usa a ilustração `oficina/images/oficina-equipe-800.jpg`.
+- Foto da loja (topo): trocar `<img class="hero-img">` em `index.html` — horizontal, 1920×1200, até 300 KB. Hoje é uma **ilustração** (`oficina/images/hero-oficina-1280.jpg`), só no computador.
+- Ícones: SVG por categoria em `assets/app.js` (`CAT_ARTE`).
 - Publicar é decisão do Felipe: trabalhar em branch, entregar print e medidas, nunca `push` no `main` sem ok.
+- `oficina/` é uma página exportada de outro projeto; não é gerada por este build.
+
+## Histórico de referências
+
+23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee (este documento).

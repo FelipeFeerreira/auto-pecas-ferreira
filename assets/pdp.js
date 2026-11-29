@@ -9,18 +9,18 @@ window.pdpHTML = function (p, u) {
   const esgotado = p.estoque <= 0;
   return `
     <div class="gal" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="${p.foto}" alt="${p.nome}" width="640" height="480" loading="eager" decoding="async">` : iconeCat(p.cat)}</div>
-    <div>
+    <div class="pdp-info">
       <div class="brandline">${p.marca}</div>
       <h1>${p.nome}</h1>
       <div class="pdp-ref">Código: <b>${p.ref}</b> · Categoria: ${p.cat}</div>
 
-      <div class="pricebox">
+      <div class="preco">
         <div class="big">${fmt(p.preco)}</div>
         <div class="inst">ou 3x de ${parcelas(p.preco)} sem juros no cartão · Pix com ${fmt(p.preco)} na entrega</div>
-        <div class="price-note">Preços sujeitos a alteração sem aviso. Confirme o valor pelo WhatsApp antes de fechar.</div>
         <div class="stock"><span class="dot"></span>${esgotado ? "Sob encomenda — consulte prazo" : `${p.estoque} em estoque · entrega hoje se confirmar até 15h`}</div>
       </div>
 
+      <div class="pricebox">
       <div class="buyrow">
         <div class="qty"><button type="button" onclick="menos()" aria-label="Diminuir quantidade">−</button><span id="qtd" aria-live="polite">1</span><button type="button" onclick="mais()" aria-label="Aumentar quantidade">+</button></div>
         <button class="btn primary buy-main" onclick="comprar()">Adicionar ao orçamento</button>
@@ -28,6 +28,10 @@ window.pdpHTML = function (p, u) {
       <div class="buyrow">
         <a class="btn wpp block" href="https://wa.me/5514981473778?text=${encodeURIComponent("Olá! Quero a peça " + p.nome + " (" + p.marca + " " + p.ref + ")")}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
       </div>
+        <div class="price-note">Preços sujeitos a alteração sem aviso. Confirme o valor pelo WhatsApp antes de fechar.</div>
+      </div>
+
+      <div class="applist">${p.aplicacao.map(a => `<span>${a}</span>`).join("")}</div>
 
       <div class="specs">
         <div><span>Marca</span><span>${p.marca}</span></div>
@@ -38,11 +42,11 @@ window.pdpHTML = function (p, u) {
         <div><span>Entrega</span><span>No mesmo dia em Salto, Itu e Pardinho</span></div>
       </div>
 
-      <div class="applist">${p.aplicacao.map(a => `<span>${a}</span>`).join("")}</div>
-
+      <div class="acordeoes">
       <details class="acc" open><summary>Descrição</summary><p>${p.desc}</p></details>
       <details class="acc"><summary>Aplicação — confira antes de comprar</summary><p>Compatível com: ${p.aplicacao.join("; ")}. Se o seu carro não estiver na lista, mande o modelo, o ano e o código do motor no WhatsApp que a gente confirma na distribuidora antes de você pagar.</p></details>
       <details class="acc"><summary>Garantia e troca</summary><p>Garantia de 3 meses do fabricante contra defeito de fabricação. Não cobre instalação incorreta, contaminação de combustível ou peça aplicada em veículo incompatível. Troca em até 7 dias com a peça sem uso e com a embalagem.</p></details>
       <details class="acc"><summary>Entrega e pagamento</summary><p>${cfg.entrega || ""}. Pagamento no Pix, dinheiro ou cartão na entrega. Retirada no balcão em Salto.</p></details>
+      </div>
     </div>`;
 };
