@@ -212,6 +212,10 @@ select{background:var(--card);border:1px solid var(--borda-campo);color:var(--es
 .pcard .pr{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
 .pcard .pr b{font-size:21px;font-weight:600;white-space:nowrap}
 .pcard .pr small{color:var(--muted);font-size:13px;white-space:nowrap}
+.pcard .refm{font-size:12px;line-height:1.35;color:var(--muted)}
+.pdp .refm{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--borda);border-radius:12px;font-size:14px;line-height:1.5;color:var(--muted);background:var(--latte)}
+.pdp .refm a{color:var(--ember);text-decoration:underline;text-underline-offset:3px}
+.pdp .fotocred{margin:10px 2px 0;font-size:12px;color:var(--muted);text-align:center}
 .pcard .actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .pcard .ver{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:var(--borda-campo);text-underline-offset:4px}
 .pcard .ver:hover{color:var(--ember)}
@@ -452,7 +456,8 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Início</a> › <a href="../produtos.html">Catálogo</a> › <span id="crumbcat">Suspensão</span></div>
   <div class="pdp" id="pdp">
-    <div class="gal" style="--t:var(--tom-suspensao)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M8 6h8l-8 3h8l-8 3h8l-8 3h8"/><path d="M12 18v3"/></svg></div>
+    <div class="gal" style="--t:var(--tom-suspensao)"><img src="assets/pecas/pivo.webp" alt="Pivô de suspensão" width="640" height="480" loading="eager" decoding="async"></div>
+    <p class="fotocred">Imagem ilustrativa · foto: Elfix (CC0), Wikimedia Commons</p>
     <div class="pdp-info">
       <div class="brandline">Nakata</div>
       <h1>Pivô de suspensão</h1>
@@ -463,6 +468,8 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
         <div class="inst">ou 3x de R$ 29,67 sem juros no cartão · Pix com R$ 89,00 na entrega</div>
         <div class="stock"><span class="dot"></span>6 em estoque · entrega hoje se confirmar até 15h</div>
       </div>
+
+      
 
       <div class="pricebox">
       <div class="buyrow">
@@ -497,12 +504,13 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
     <div class="head"><h2>Quem viu esta peça também levou</h2></div>
     <div class="grid" id="relacionados"><article class="pcard" data-tag="">
     
-    <a class="thumb" tabindex="-1" aria-hidden="true" href="amortecedor.html" style="--t:var(--tom-suspensao)"><span class="thumb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M8 6h8l-8 3h8l-8 3h8l-8 3h8"/><path d="M12 18v3"/></svg></span><span class="thumb-cat">Suspensão</span></a>
+    <a class="thumb" tabindex="-1" aria-hidden="true" href="amortecedor.html" style="--t:var(--tom-suspensao)"><img src="assets/pecas/amortecedor.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></a>
     <div class="info">
       <div class="brandline">Monroe</div>
       <a class="nm" href="amortecedor.html">Amortecedor dianteiro Monroe</a>
       <div class="ref">M-7412 · Suspensão</div>
       <div class="pr"><b>R$ 399,00</b><small>ou 3x R$ 133,00</small></div>
+      <div class="refm">Referência de mercado em 30/11: R$ 1.050,00</div>
       <div class="actions">
         <a class="ver" href="amortecedor.html">Ver</a>
         <button class="btn escuro" aria-label="Adicionar Amortecedor dianteiro Monroe ao orçamento" onclick="addToCart('amortecedor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Adicionar</button>
@@ -510,12 +518,13 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
     </div>
   </article><article class="pcard" data-tag="">
     
-    <a class="thumb" tabindex="-1" aria-hidden="true" href="terminal-direcao.html" style="--t:var(--tom-suspensao)"><span class="thumb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M8 6h8l-8 3h8l-8 3h8l-8 3h8"/><path d="M12 18v3"/></svg></span><span class="thumb-cat">Suspensão</span></a>
+    <a class="thumb" tabindex="-1" aria-hidden="true" href="terminal-direcao.html" style="--t:var(--tom-suspensao)"><img src="assets/pecas/terminal-direcao.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></a>
     <div class="info">
       <div class="brandline">Nakata</div>
       <a class="nm" href="terminal-direcao.html">Terminal de direção</a>
       <div class="ref">TD-2218 · Suspensão</div>
       <div class="pr"><b>R$ 82,00</b><small>ou 3x R$ 27,33</small></div>
+      
       <div class="actions">
         <a class="ver" href="terminal-direcao.html">Ver</a>
         <button class="btn escuro" aria-label="Adicionar Terminal de direção ao orçamento" onclick="addToCart('terminal-direcao')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Adicionar</button>
@@ -523,12 +532,13 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
     </div>
   </article><article class="pcard" data-tag="Oferta">
     <span class="tag hot">Oferta</span>
-    <a class="thumb" tabindex="-1" aria-hidden="true" href="bomba-bosch-flex.html" style="--t:var(--tom-combustivel)"><span class="thumb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16"/><path d="M5 21h12"/><path d="M15 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-2-2"/></svg></span><span class="thumb-cat">Combustível</span></a>
+    <a class="thumb" tabindex="-1" aria-hidden="true" href="bomba-bosch-flex.html" style="--t:var(--tom-combustivel)"><img src="assets/pecas/bomba-bosch-flex.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></a>
     <div class="info">
       <div class="brandline">Bosch</div>
       <a class="nm" href="bomba-bosch-flex.html">Bomba de combustível Bosch flex</a>
       <div class="ref">F000TE159A · Combustível</div>
       <div class="pr"><b>R$ 370,00</b><small>ou 3x R$ 123,33</small></div>
+      
       <div class="actions">
         <a class="ver" href="bomba-bosch-flex.html">Ver</a>
         <button class="btn escuro" aria-label="Adicionar Bomba de combustível Bosch flex ao orçamento" onclick="addToCart('bomba-bosch-flex')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Adicionar</button>
@@ -542,6 +552,7 @@ footer.site .legal::before{content:"";position:absolute;top:0;left:24px;right:24
       <a class="nm" href="bomba-bosch-3bar.html">Bomba de combustível elétrica 3 bar 12V</a>
       <div class="ref">F000TE181A · Combustível</div>
       <div class="pr"><b>R$ 529,00</b><small>ou 3x R$ 176,33</small></div>
+      
       <div class="actions">
         <a class="ver" href="bomba-bosch-3bar.html">Ver</a>
         <button class="btn escuro" aria-label="Adicionar Bomba de combustível elétrica 3 bar 12V ao orçamento" onclick="addToCart('bomba-bosch-3bar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Adicionar</button>

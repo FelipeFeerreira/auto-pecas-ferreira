@@ -260,6 +260,7 @@ function cardHTML(p){
       <a class="nm" href="${prodUrl(p.id)}">${p.nome}</a>
       <div class="ref">${p.ref} · ${p.cat}</div>
       <div class="pr"><b>${fmt(p.preco)}</b><small>ou 3x ${parcelas(p.preco)}</small></div>
+      ${p.refMercado ? `<div class="refm">Referência de mercado em ${p.refMercado.data.slice(8,10)}/${p.refMercado.data.slice(5,7)}: ${fmt(p.refMercado.preco)}</div>` : ""}
       <div class="actions">
         <a class="ver" href="${prodUrl(p.id)}">Ver</a>
         <button class="btn escuro" aria-label="Adicionar ${p.nome} ao orçamento" onclick="addToCart('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>Adicionar</button>

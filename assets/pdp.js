@@ -9,6 +9,7 @@ window.pdpHTML = function (p, u) {
   const esgotado = p.estoque <= 0;
   return `
     <div class="gal" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="${p.foto}" alt="${p.nome}" width="640" height="480" loading="eager" decoding="async">` : iconeCat(p.cat)}</div>
+    ${p.foto ? `<p class="fotocred">Imagem ilustrativa · foto: ${p.fotoCred || "Wikimedia Commons"}</p>` : ""}
     <div class="pdp-info">
       <div class="brandline">${p.marca}</div>
       <h1>${p.nome}</h1>
@@ -19,6 +20,8 @@ window.pdpHTML = function (p, u) {
         <div class="inst">ou 3x de ${parcelas(p.preco)} sem juros no cartão · Pix com ${fmt(p.preco)} na entrega</div>
         <div class="stock"><span class="dot"></span>${esgotado ? "Sob encomenda — consulte prazo" : `${p.estoque} em estoque · entrega hoje se confirmar até 15h`}</div>
       </div>
+
+      ${p.refMercado ? `<div class="refm">Preço de referência de mercado em ${p.refMercado.data.slice(8,10)}/${p.refMercado.data.slice(5,7)}/2026: <b>${fmt(p.refMercado.preco)}</b> — ${p.refMercado.modelo}. <a href="${p.refMercado.link}" target="_blank" rel="nofollow noopener">ver anúncio no Mercado Livre</a>. Não é o preço praticado pela loja.</div>` : ""}
 
       <div class="pricebox">
       <div class="buyrow">
