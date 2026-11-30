@@ -21,7 +21,7 @@ window.pdpHTML = function (p, u) {
         <div class="stock"><span class="dot"></span>${esgotado ? "Sob encomenda — consulte prazo" : `${p.estoque} em estoque · entrega hoje se confirmar até 15h`}</div>
       </div>
 
-      ${p.refMercado ? `<div class="refm">Preço de referência de mercado em ${p.refMercado.data.slice(8,10)}/${p.refMercado.data.slice(5,7)}/2026: <b>${fmt(p.refMercado.preco)}</b> — ${p.refMercado.modelo}${p.refMercado.fonte ? ` (fonte: ${p.refMercado.fonte})` : ""}. <a href="${p.refMercado.link}" target="_blank" rel="nofollow noopener">ver anúncio no Mercado Livre</a>. Não é o preço praticado pela loja.</div>` : ""}
+      ${p.refMercado ? `<div class="refm">Preço de referência de mercado em ${p.refMercado.data.slice(8,10)}/${p.refMercado.data.slice(5,7)}/2026: <b>${fmt(p.refMercado.preco)}</b> — ${p.refMercado.modelo}${p.refMercado.fonte ? ` (fonte: ${p.refMercado.fonte})` : ""}. <a href="${p.refMercado.link}" target="_blank" rel="nofollow noopener">ver anúncio no ${p.refMercado.fonte || "Mercado Livre"}</a>. Não é o preço praticado pela loja.</div>` : ""}
 
       <div class="pricebox">
       <div class="buyrow">
