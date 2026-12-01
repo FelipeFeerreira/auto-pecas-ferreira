@@ -11,6 +11,8 @@ const byId = id => P.find(p => p.id === id);
 const parcelas = n => fmt(n / 3);
 /* páginas de produto vivem em /p/, então o link muda de base */
 const prodUrl = id => (location.pathname.indexOf("/p/") >= 0 ? "" : "p/") + id + ".html";
+/* a foto vem de data como "assets/…"; dentro de /p/ precisa subir um nível */
+const fotoUrl = src => (location.pathname.indexOf("/p/") >= 0 ? "../" : "") + src;
 
 const ICONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M14.7 6.3a5 5 0 0 0 6.6 6.6l-8.6 8.6a2 2 0 0 1-2.8 0l-4.4-4.4a2 2 0 0 1 0-2.8l8.6-8.6z"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg>`;
@@ -254,7 +256,7 @@ function cardHTML(p){
   const tagClass = (p.tag === "Oferta" || p.tag === "Mais vendido") ? "hot" : "";
   return `<article class="pcard" data-tag="${p.tag || ""}">
     ${p.tag ? `<span class="tag ${tagClass}">${p.tag}</span>` : ""}
-    <a class="thumb" tabindex="-1" aria-hidden="true" href="${prodUrl(p.id)}" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="${p.foto}" alt="" width="400" height="300" loading="lazy" decoding="async">` : `<span class="thumb-ico">${iconeCat(p.cat)}</span><span class="thumb-cat">${p.cat}</span>`}</a>
+    <a class="thumb" tabindex="-1" aria-hidden="true" href="${prodUrl(p.id)}" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="${fotoUrl(p.foto)}" alt="" width="400" height="300" loading="lazy" decoding="async">` : `<span class="thumb-ico">${iconeCat(p.cat)}</span><span class="thumb-cat">${p.cat}</span>`}</a>
     <div class="info">
       <div class="brandline">${p.marca}</div>
       <a class="nm" href="${prodUrl(p.id)}">${p.nome}</a>

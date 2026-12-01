@@ -7,67 +7,53 @@ Repositório local: `Documents/sitepecas`. Sem framework, sem dependência: HTML
 > **Leia antes de mexer em qualquer tela:** `Documents/FelipeBrain/30-Projetos/portfolio/padrao-de-vitrine.md`
 > (padrão obrigatório) e a nota do projeto `Documents/FelipeBrain/30-Projetos/auto-pecas-ferreira/_projeto-auto-pecas-ferreira.md`.
 
-## Referência visual (pedido do Felipe, 29/11/2026)
+## Referência visual (atual: 01/12/2026)
 
-**Principal:** [FelipeFeerreira/ember-oak-coffee](https://github.com/FelipeFeerreira/ember-oak-coffee) (commit `b5b8ab5`), no ar em https://ember-oak-coffee-one.vercel.app.
-**Complementar, para uma única peça:** [FelipeFeerreira/vertice-realty](https://github.com/FelipeFeerreira/vertice-realty) (commit `d10f33c`): busca em cartão apoiado no topo (`src/components/home/hero-search.tsx`).
-Copiar estrutura (hierarquia, espaçamento, cores, tipografia). Nunca copiar texto, foto ou marca.
+Pedido do Felipe em 01/12/2026: o mesmo visual do portfólio na Auto Peças. **A regra é o sistema compartilhado `~/OpenBot/Shared/design/AGENTS.md`** ("ficha técnica": papel quente, tinta, um acento, mono em todo dado, raio 0, sem degradê) com `tokens.css`. Substitui a referência ember-oak-coffee de 29/11 (ver Histórico). Quem compra é dono de oficina: o sistema muda a forma, não o conteúdo de loja.
 
-| Escolha | Veio de |
+| Regra do sistema | Aqui |
 |---|---|
-| Paleta creme, latte, marrom e laranja queimado | ember `src/app/globals.css` |
-| Fraunces nos títulos, DM Sans no corpo, tracking −0,025em | ember `src/app/layout.tsx`, `globals.css` |
-| Cabeçalho claro, marca em círculo escuro + nome com serifa | ember `layout/site-header.tsx`, `brand/logo.tsx` |
-| Topo escuro com imagem e degradê, linha pequena em maiúsculas, palavra em itálico, 2 botões, dados na base | ember `src/app/page.tsx` (hero) |
-| Ordem da home: topo → produtos → passos → categorias → faixa escura → rodapé | ember `page.tsx` |
-| Card: imagem, marca em maiúsculas, nome com serifa, preço, botão escuro com sacola | ember `product/product-card.tsx` |
-| Passos em faixa latte, título centralizado, ícone em círculo | ember `page.tsx` ("How we roast") |
-| Categorias em blocos com borda que acende no hover | ember `page.tsx` ("Shop by brew method") |
-| Catálogo: filtros na lateral de 240 px, contagem e ordem acima da grade | ember `src/app/shop/page.tsx` |
-| Peça: 2 colunas, foto fixa, preço solto, caixa de compra, ficha em 2 colunas | ember `shop/[slug]/page.tsx` |
-| Orçamento: lista + resumo de 360 px, vazio com borda tracejada | ember `cart/cart-view.tsx` |
-| 404 centralizado | ember `app/not-found.tsx` |
-| Rodapé escuro 1,4/1/1 com títulos pequenos em maiúsculas | ember `layout/site-footer.tsx` |
-| Busca em cartão sobre a borda do topo | vertice `home/hero-search.tsx` |
-
-**Recusado:** depoimentos (seriam inventados), fotos do café, faixa de aviso de loja demo, menu hambúrguer e chat flutuante (funções novas).
-`northline-studio`, `bloom-wellness` e `aureo-fashion` não foram usados.
-
-### Números: referência × este site (29/11, Chrome headless; referência no ar, este site em build local)
-
-| Item (1280 / 390) | ember-oak-coffee | Aqui |
-|---|---|---|
-| Largura do conteúdo | 1104 px | 1104 px |
-| h1 | 60 / 36 px | 60 / 40 px |
-| h2 de seção | 36 / 30 px | 36 / 30 px |
-| Altura do topo | 807 / 775 px | 664 / 603 px |
-| Botão do topo | 48 px, raio 12 | 48 px, raio 12 |
-| Raio do card | 21,6 px | 22 px (18 no celular) |
-| Imagem do card | quadrada, ~52% (foto) | catálogo 43%, destaques 35%, celular em miniatura (sem foto) |
-| Filtros na lateral | 240 px | 240 px |
+| Barra fixa com fio | cabeçalho em papel com fio de 1 px; botão Orçamento preenchido no acento |
+| Hero assimétrico com recibo | chamada à esquerda; os 4 dados que já existiam (entrega, garantia, pagamento, peça) viraram a ficha à direita, sem texto novo. A ilustração aparece emoldurada abaixo, só no computador |
+| Seções numeradas | 01 Destaques · 02 Como funciona · 03 Categorias (numeral por contador de CSS, só na home) |
+| Cartão de produto | continua em grade: é catálogo, o comprador compara peças lado a lado ("projeto em linha" vale para portfólio) |
+| Número e rótulo em mono | preço, código, etiqueta, ficha técnica, resumo do orçamento, rodapé |
 
 ## Paleta e fontes reais
 
-Cores em variável no `:root` de `assets/style.css`. Nunca hex solto no HTML nem no JS que gera HTML (ícones usam `currentColor`; o tom de cada categoria é `--tom-*`).
+`:root` de `assets/style.css`; nunca hex solto no HTML ou no JS que gera HTML.
 
 | Variável | Valor | Uso |
 |---|---|---|
-| `--creme` / `--latte` / `--card` | `#faf6f0` / `#f1e8db` / `#fffcf8` | fundo / faixa / cartão |
-| `--espresso` / `--primary` | `#2a1b12` / `#3b2418` | texto, topo, rodapé / botão do card, faixa escura |
-| `--muted` / `--borda` | `#6a5444` / `#e3d6c4` | texto secundário / bordas |
-| `--ember` / `--ember-claro` | `#b14a22` / `#f0a57a` | ação / destaque sobre fundo escuro |
-| `--green` | `#25d366` | só WhatsApp |
+| `--paper` / `--paper-2` | `#f3efe6` / `#e9e3d5` | fundo / faixa, ficha, fundo de foto |
+| `--ink` / `--ink-70` | `#14120f` / 74% | texto, botão escuro, rodapé / texto secundário |
+| `--line` / `--line-strong` | 16% / 34% da tinta | fios |
+| `--accent` | `#cf3f2a` | ação principal e numeral. Texto sobre ele é branco (4,8:1); em texto pequeno sobre papel não passa 4,5:1, então não se usa |
+| `--tom-*` | todos `--paper-2` | os scripts leem estas variáveis; categoria não tem cor própria |
 
-Fontes em `assets/fonts/` (Fraunces e DM Sans, licença SIL OFL junto). Sem pré-carregamento: medido em 29/11, ele atrasava o catálogo e a peça.
+Fontes em `assets/fonts/`: Space Grotesk 500/700 e IBM Plex Mono 400 (SIL OFL junto), `font-display: swap`, sem CDN, **sem preload** (medido em 29/11: atrasava catálogo e peça). `oficina/` mantém as fontes próprias.
 
-## Exceções ao padrão de vitrine (declaradas)
+### Medidas (01/12/2026, build local, Chrome headless)
 
-| Regra do padrão | Aqui | Motivo |
+Home, peça com foto, peça sem foto, orçamento com 2 itens e catálogo, em 320 / 390 / 704 / 768 / 1024 / 1280 / 1440: **35 de 35** com overflow 0 e nenhum alvo abaixo de 44×44; nenhum texto abaixo de 13 px; nenhuma falha de contraste nos fundos sólidos medidos; nenhum erro de script. Antes (a7ef5a3) também eram 35/35.
+
+| Item (home) | 320 | 390 | 1280 | 1440 |
+|---|---|---|---|---|
+| h1 | 42 px | 51 px | 95 px | 96 px |
+| h2 de seção | 28 px | 28 px | 40 px | 40 px |
+| corpo | 16 px | 16 px | 16 px | 16 px |
+| altura do topo | — | 627 px | 810 px | 812 px |
+
+Dois builds seguidos: arquivos idênticos. Preços: as mesmas 273 ocorrências nas 24 páginas.
+
+## Exceções (declaradas)
+
+| Regra | Aqui | Motivo |
 |---|---|---|
-| Não usar caixa alta com tracking largo | só em rótulo pequeno (linha do topo, marca, títulos do rodapé) | é parte da referência pedida |
-| Vermelho/âmbar só em botão | cor de ação também no destaque do h1 e em rótulos | idem |
-| h1 desktop ≥ 48 px | página da peça com 44 px | nomes longos |
-| Imagem em 45–50% do card | ver tabela acima | não há foto de peça; ícone grande repetido piora |
+| WhatsApp verde (visual anterior) | botões de WhatsApp em tinta (acento no hover) | o sistema permite um acento só. Se a loja perder clique no WhatsApp, é a primeira coisa a reavaliar |
+| Projeto em linha | produtos em grade | catálogo |
+| h1 da peça ≥ 48 px | 44 px | nomes longos |
+| Recibo com cabeçalho e código de barras | ficha sem eles | exigiria texto novo |
 
 ## Build e conferência
 
@@ -90,4 +76,6 @@ Para medir e tirar print: sirva a pasta pai de um link chamado `auto-pecas-ferre
 
 ## Histórico de referências
 
-23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee (este documento).
+23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee com busca do vertice-realty (`a4b79d3`; Fraunces e DM Sans, creme e laranja queimado, raio 22 px). As 20 melhorias feitas até `a7ef5a3` continuam no histórico do git. 01/12: sistema "ficha técnica" (este documento).
+
+Corrigido em 01/12: dentro de `p/`, a foto principal (18 páginas) e as fotos de "quem viu também levou" apontavam para `p/assets/…` (404). `pdp.js` usa `../` e `app.js` usa `fotoUrl()`.

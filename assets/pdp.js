@@ -8,7 +8,7 @@ window.pdpHTML = function (p, u) {
   const arteDe = u.arteDe, iconeCat = u.iconeCat;
   const esgotado = p.estoque <= 0;
   return `
-    <div class="gal" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="${p.foto}" alt="${p.nome}" width="640" height="480" loading="eager" decoding="async">` : iconeCat(p.cat)}</div>
+    <div class="gal" style="--t:${arteDe(p.cat).t}">${p.foto ? `<img src="../${p.foto}" alt="${p.nome}" width="640" height="480" loading="eager" decoding="async">` : iconeCat(p.cat)}</div>
     ${p.foto ? `<p class="fotocred">Imagem ilustrativa · foto: ${p.fotoCred || "Wikimedia Commons"}</p>` : ""}
     <div class="pdp-info">
       <div class="brandline">${p.marca}</div>
