@@ -42,7 +42,7 @@ Home, peça com foto, peça sem foto, orçamento com 2 itens e catálogo, em 320
 | h1 | 42 px | 51 px | 95 px | 96 px |
 | h2 de seção | 28 px | 28 px | 40 px | 40 px |
 | corpo | 16 px | 16 px | 16 px | 16 px |
-| altura do topo | — | 627 px | 810 px | 812 px |
+| altura do topo | — | 627 px | 638 px | 640 px |
 
 Dois builds seguidos: arquivos idênticos. Preços: as mesmas 273 ocorrências nas 24 páginas.
 
