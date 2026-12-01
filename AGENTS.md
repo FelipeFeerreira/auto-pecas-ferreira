@@ -7,17 +7,21 @@ Repositório local: `Documents/sitepecas`. Sem framework, sem dependência: HTML
 > **Leia antes de mexer em qualquer tela:** `Documents/FelipeBrain/30-Projetos/portfolio/padrao-de-vitrine.md`
 > (padrão obrigatório) e a nota do projeto `Documents/FelipeBrain/30-Projetos/auto-pecas-ferreira/_projeto-auto-pecas-ferreira.md`.
 
-## Referência visual (atual: 01/12/2026)
+## Referência visual (atual: 01/12/2026, segunda passada)
 
-Pedido do Felipe em 01/12/2026: o mesmo visual do portfólio na Auto Peças. **A regra é o sistema compartilhado `~/OpenBot/Shared/design/AGENTS.md`** ("ficha técnica": papel quente, tinta, um acento, mono em todo dado, raio 0, sem degradê) com `tokens.css`. Substitui a referência ember-oak-coffee de 29/11 (ver Histórico). Quem compra é dono de oficina: o sistema muda a forma, não o conteúdo de loja.
+**Temperatura "balcão industrial"**: linha da loja na tabela "Temperatura por ramo" de `~/OpenBot/Shared/design/AGENTS.md`, mais o bloco "O que é comum" e a cor funcional do WhatsApp. Pedido do Felipe em 01/12: *"eles ficaram todos iguais, era para ficarem bons para cada estilo"*.
 
-| Regra do sistema | Aqui |
+**Não vale aqui:** as seções "Cor", "Tipo", "Forma", "Estrutura obrigatória" e "Movimento (recibo)" daquele arquivo, que descrevem o portfólio (papel quente, Space Grotesk, recibo, numeral gigante). O arquivo compartilhado é do Felipe e não foi editado por aqui.
+
+| Escolha | Aqui |
 |---|---|
-| Barra fixa com fio | cabeçalho em papel com fio de 1 px; botão Orçamento preenchido no acento |
-| Hero assimétrico com recibo | chamada à esquerda; os 4 dados que já existiam (entrega, garantia, pagamento, peça) viraram a ficha à direita, sem texto novo. A ilustração aparece emoldurada abaixo, só no computador |
-| Seções numeradas | 01 Destaques · 02 Como funciona · 03 Categorias (numeral por contador de CSS, só na home) |
-| Cartão de produto | continua em grade: é catálogo, o comprador compara peças lado a lado ("projeto em linha" vale para portfólio) |
-| Número e rótulo em mono | preço, código, etiqueta, ficha técnica, resumo do orçamento, rodapé |
+| Base e acento | grafite `#1c1d1f`, um acento amarelo de segurança `#f2c200` |
+| Título | Barlow Condensed 600/700, caixa alta |
+| Dado | IBM Plex Mono em preço, código, tabela, rodapé |
+| Motivo | etiqueta de prateleira (os 4 dados do topo, preço amarelo no card) e tabela de peça (ficha da peça em linhas) |
+| Topo | chamada à esquerda, ilustração à direita (só acima de 900 px), 4 etiquetas embaixo, sem texto novo |
+| Catálogo | produtos em grade; foto sobre fundo claro |
+| Forma | raio 2 px, fio em vez de sombra, sem degradê |
 
 ## Paleta e fontes reais
 
@@ -25,35 +29,35 @@ Pedido do Felipe em 01/12/2026: o mesmo visual do portfólio na Auto Peças. **A
 
 | Variável | Valor | Uso |
 |---|---|---|
-| `--paper` / `--paper-2` | `#f3efe6` / `#e9e3d5` | fundo / faixa, ficha, fundo de foto |
-| `--ink` / `--ink-70` | `#14120f` / 74% | texto, botão escuro, rodapé / texto secundário |
-| `--line` / `--line-strong` | 16% / 34% da tinta | fios |
-| `--accent` | `#cf3f2a` | ação principal e numeral. Texto sobre ele é branco (4,8:1); em texto pequeno sobre papel não passa 4,5:1, então não se usa |
-| `--tom-*` | todos `--paper-2` | os scripts leem estas variáveis; categoria não tem cor própria |
+| `--base` / `--placa` / `--fundo-rodape` | `#1c1d1f` / `#26282b` / `#141517` | fundo / etiqueta e cartão / rodapé |
+| `--texto` / `--texto-2` | `#f2f2ef` / 76% | texto / secundário |
+| `--fio` / `--fio-forte` | 16% / 36% do texto | fios |
+| `--accent` / `--sobre-accent` | `#f2c200` / `#17181a` | ação, preço, marcador |
+| `--foto` / `--foto-texto` | `#ecece8` / `#17181a` | fundo de foto e de ícone |
+| `--whats` / `--sobre-whats` | `#25d366` / `#06240f` | **só** botões que abrem o WhatsApp (`.btn.wpp`, `.wafab`, `.wabar`) |
+| `--tom-*` | todos `--placa` | os scripts leem estas variáveis |
 
-Fontes em `assets/fonts/`: Space Grotesk 500/700 e IBM Plex Mono 400 (SIL OFL junto), `font-display: swap`, sem CDN, **sem preload** (medido em 29/11: atrasava catálogo e peça). `oficina/` mantém as fontes próprias.
+Fontes em `assets/fonts/` (Barlow Condensed e IBM Plex Mono, SIL OFL junto), corpo na fonte do sistema, `font-display: swap`, sem CDN, sem preload (medido em 29/11: atrasava catálogo e peça). `oficina/` mantém as próprias.
 
-### Medidas (01/12/2026, build local, Chrome headless)
+### Medidas (01/12/2026, segunda passada, build local, Chrome headless)
 
-Home, peça com foto, peça sem foto, orçamento com 2 itens e catálogo, em 320 / 390 / 704 / 768 / 1024 / 1280 / 1440: **35 de 35** com overflow 0 e nenhum alvo abaixo de 44×44; nenhum texto abaixo de 13 px; nenhuma falha de contraste nos fundos sólidos medidos; nenhum erro de script. Antes (a7ef5a3) também eram 35/35.
+Home, peça com foto, peça sem foto, orçamento com 2 itens e catálogo em 320/390/704/768/1024/1280/1440: **35/35** com overflow 0 e nenhum alvo abaixo de 44×44; nenhum texto abaixo de 13 px; nenhum erro de script. Contraste medido: corpo sobre o grafite 15,04:1; menor texto sobre o grafite 9,14:1; menor texto normal em qualquer fundo medido 8,24:1.
 
-| Item (home) | 320 | 390 | 1280 | 1440 |
-|---|---|---|---|---|
-| h1 | 42 px | 51 px | 95 px | 96 px |
-| h2 de seção | 28 px | 28 px | 40 px | 40 px |
-| corpo | 16 px | 16 px | 16 px | 16 px |
-| altura do topo | — | 627 px | 638 px | 640 px |
+| Item (home) | 320 | 390 | 768 | 1280 | 1440 |
+|---|---|---|---|---|---|
+| h1 | 48 px | 59 px | 58 px | 96 px | 96 px |
+| h2 de seção | 32 px | 32 px | 40 px | 40 px | 40 px |
+| altura do topo | 704 px | 620 px | 532 px | 559 px | 559 px |
 
-Dois builds seguidos: arquivos idênticos. Preços: as mesmas 273 ocorrências nas 24 páginas.
+Dois builds seguidos: idênticos. Preços: as mesmas 273 ocorrências nas 24 páginas.
 
 ## Exceções (declaradas)
 
 | Regra | Aqui | Motivo |
 |---|---|---|
-| WhatsApp verde (visual anterior) | botões de WhatsApp em tinta (acento no hover) | o sistema permite um acento só. Se a loja perder clique no WhatsApp, é a primeira coisa a reavaliar |
-| Projeto em linha | produtos em grade | catálogo |
+| Um acento só | botões que abrem o WhatsApp em verde `#25d366` | cor funcional do canal de venda. Sem analytics, o que dá para acompanhar é pedido recebido por quinzena |
 | h1 da peça ≥ 48 px | 44 px | nomes longos |
-| Recibo com cabeçalho e código de barras | ficha sem eles | exigiria texto novo |
+| Corpo em fonte própria | fonte do sistema | só o título e o dado têm fonte própria; menos peso para carregar |
 
 ## Build e conferência
 
@@ -76,6 +80,6 @@ Para medir e tirar print: sirva a pasta pai de um link chamado `auto-pecas-ferre
 
 ## Histórico de referências
 
-23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee com busca do vertice-realty (`a4b79d3`; Fraunces e DM Sans, creme e laranja queimado, raio 22 px). As melhorias feitas até `a7ef5a3` continuam no histórico do git. 01/12: sistema "ficha técnica" (este documento), a pedido do Felipe ("a mesma coisa que pedi do skills e do visual"); o ember-oak-coffee deixa de valer como referência desta vitrine.
+23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee com busca do vertice-realty (`a4b79d3`; Fraunces e DM Sans, creme e laranja queimado, raio 22 px). As melhorias feitas até `a7ef5a3` continuam no histórico do git. 01/12: sistema "ficha técnica" (este documento), a pedido do Felipe ("a mesma coisa que pedi do skills e do visual"); o ember-oak-coffee deixa de valer como referência desta vitrine. Ainda em 01/12 a "ficha técnica" (papel, recibo; `eddcaa1`) foi trocada pela temperatura "balcão industrial", porque os sites ficaram iguais entre si.
 
 Corrigido em 01/12: dentro de `p/`, a foto principal (18 páginas) e as fotos de "quem viu também levou" apontavam para `p/assets/…` (404). `pdp.js` usa `../` e `app.js` usa `fotoUrl()`.
