@@ -81,7 +81,7 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--ink);box-shadow:i
 /* topo da home: chamada à esquerda, os 4 dados da loja como ficha (recibo) à direita; a ilustração vem emoldurada abaixo */
 .hero{display:flex;flex-direction:column}
 .hero .wrap{width:100%}
-.hero .hero-grid{padding-top:64px;padding-bottom:48px}
+.hero .hero-grid{padding-top:48px;padding-bottom:32px}
 .hero .tagline{display:flex;align-items:center;gap:10px;margin-bottom:20px}
 .hero .tagline::before{content:"";width:8px;height:8px;background:var(--accent);flex:none}
 .hero h1{margin:0;font-size:clamp(56px,7.4vw,96px);line-height:.92}
@@ -100,7 +100,7 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--ink);box-shadow:i
   .hero-txt>*{grid-column:1;justify-self:start}
   .hero-txt>.trust{grid-column:2;grid-row:1/-1;justify-self:stretch;align-self:center;margin-top:0}
 }
-.hero-foto{order:2;width:calc(100% - 48px);max-width:var(--max);height:300px;margin:0 auto;border:1px solid var(--line-strong);overflow:hidden}
+.hero-foto{order:2;width:calc(100% - 48px);max-width:var(--max);height:160px;margin:0 auto;border:1px solid var(--line-strong);overflow:hidden}
 .hero-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
 @media(max-width:760px){
   .hero-foto{display:none}
