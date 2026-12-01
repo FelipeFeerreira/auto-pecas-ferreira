@@ -76,6 +76,6 @@ Para medir e tirar print: sirva a pasta pai de um link chamado `auto-pecas-ferre
 
 ## Histórico de referências
 
-23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee com busca do vertice-realty (`a4b79d3`; Fraunces e DM Sans, creme e laranja queimado, raio 22 px). As 20 melhorias feitas até `a7ef5a3` continuam no histórico do git. 01/12: sistema "ficha técnica" (este documento).
+23/11: mayhemwheels.com (escala e proporção). 29/11 manhã: tema claro e grafite (`df5f671`). 29/11 tarde: ember-oak-coffee com busca do vertice-realty (`a4b79d3`; Fraunces e DM Sans, creme e laranja queimado, raio 22 px). As melhorias feitas até `a7ef5a3` continuam no histórico do git. 01/12: sistema "ficha técnica" (este documento), a pedido do Felipe ("a mesma coisa que pedi do skills e do visual"); o ember-oak-coffee deixa de valer como referência desta vitrine.
 
 Corrigido em 01/12: dentro de `p/`, a foto principal (18 páginas) e as fotos de "quem viu também levou" apontavam para `p/assets/…` (404). `pdp.js` usa `../` e `app.js` usa `fotoUrl()`.
